@@ -2864,8 +2864,11 @@ namespace cAlgo
 
             AddChild(CreateTradingPanel());
 
-            LoadParams(); // If not present, use defaults params.
-            RefreshVisibility(); // Refresh UI with the current values.
+            // Prevent crashing 
+            try {
+                LoadParams(); // If not present, use defaults params.
+                RefreshVisibility(); // Refresh UI with the current values.
+            } catch {}
         }
 
         private List<ParamDefinition> DefineParams()
@@ -4595,6 +4598,11 @@ namespace cAlgo
             string BrokerPrefix = Outside.Account.BrokerName;
             string TimeframePrefix = Outside.TimeFrame.ShortName;
 
+            char[] SuffixSeparators = { '.', '-', '_' };
+            int index = SymbolPrefix.IndexOfAny(SuffixSeparators);
+            if (index >= 0)
+                SymbolPrefix = SymbolPrefix[..index] + "";
+                
             BrokerPrefix = BrokerPrefix.ToLowerInvariant();
             SymbolPrefix = SymbolPrefix.ToUpperInvariant();
 
